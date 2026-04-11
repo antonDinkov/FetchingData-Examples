@@ -1,0 +1,93 @@
+.users-view {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 32px 20px 40px;
+}
+
+.users-view-title {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 2rem;
+}
+
+.create-user-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.create-user-form input,
+.create-user-form button {
+    height: 48px;
+    border-radius: 12px;
+    border: 1px solid #dfd8ea;
+    padding: 0 14px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.create-user-form input {
+    background: #fff;
+    color: #211135;
+    caret-color: #211135;
+    color-scheme: light;
+}
+
+.create-user-form input::placeholder {
+    color: #7a6f8f;
+}
+
+.create-user-form button {
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    background: linear-gradient(90deg, #8a34f4 0%, #9f3fff 100%);
+    cursor: pointer;
+}
+
+.create-user-form button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.users-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 14px;
+}
+
+.user-card {
+    background: #ded0ef;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 6px 20px rgba(34, 18, 62, 0.12);
+    text-align: left;
+}
+
+.user-card h2 {
+    margin-bottom: 10px;
+    font-size: 1.75rem;
+}
+
+.user-card p {
+    margin-bottom: 4px;
+    color: #4b3f63;
+}
+
+.user-card .company-name {
+    margin-top: 10px;
+    color: #211135;
+    font-weight: 600;
+}
+
+.status-message {
+    text-align: center;
+    margin-top: 24px;
+}
+
+@media (max-width: 640px) {
+    .create-user-form {
+        grid-template-columns: 1fr;
+    }
+}

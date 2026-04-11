@@ -164,10 +164,10 @@ export default function UserExplorer() {
                 <Card
                     key={user.id}
                     name={user.name}
-                    username={user.username}
                     email={user.email}
                     phone={user.phone}
                     website={user.website}
+                    company={user.company?.name ?? "-"}
                 />
             ))}
         </section>

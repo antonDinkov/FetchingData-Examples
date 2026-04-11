@@ -1,24 +1,19 @@
 type CardProps = {
     name: string;
-    username: string;
     email: string;
     phone: string;
     website: string;
+    company: string;
 };
 
-export default function Card({ name, username, email, phone, website }: CardProps) {
+export default function Card({ name, email, phone, website, company }: CardProps) {
     return (
-        <article
-            style={{
-                border: "1px solid #ccc",
-                padding: "10px",
-                marginBottom: "10px",
-            }}
-        >
-            <h2>{name} ({username})</h2>
-            <p>Email: {email}</p>
-            <p>Phone: {phone}</p>
-            <p>Website: {website}</p>
+        <article className="user-card">
+            <h2>{name}</h2>
+            <p>{email}</p>
+            <p>{phone}</p>
+            <p>{website}</p>
+            <p className="company-name">{company}</p>
         </article>
     );
 }
