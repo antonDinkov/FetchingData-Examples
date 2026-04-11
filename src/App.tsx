@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import UserExplorer from "./UserExplorer";
 
 function App() {
     const [posts, setPosts] = useState([]);
@@ -11,6 +12,7 @@ function App() {
         <div>
             <h2>Posts</h2>
             {posts.map((item) => (<p key={item.id}>{item.title}</p>))}
+            <UserExplorer />
         </div>
     );
     7
