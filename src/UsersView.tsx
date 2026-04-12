@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { QueryClient, useMutation, useQuery } from "@tanstack/react-query";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import Card from "./Card";
 import "./UsersView.css";
@@ -22,7 +22,8 @@ type CreateUserForm = {
     company: string;
 };
 
-const USERS_QUERY_KEY = ["users"];
+const USERS_QUERY_KEY = ["users"] as const;
+const usersQueryClient = new QueryClient();
 
 const initialFormState: CreateUserForm = {
     name: "",
@@ -77,7 +78,6 @@ async function createUser(formData: CreateUserForm): Promise<User> {
 }
 
 export default function UsersView() {
-    const queryClient = useQueryClient();
     const [formData, setFormData] = useState<CreateUserForm>(initialFormState);
 
     const {
@@ -85,21 +85,27 @@ export default function UsersView() {
         isLoading,
         isError,
         error,
-    } = useQuery({
-        queryKey: USERS_QUERY_KEY,
-        queryFn: fetchUsers,
-    });
-
-    const createUserMutation = useMutation({
-        mutationFn: createUser,
-        onSuccess: (createdUser) => {
-            queryClient.setQueryData<User[]>(USERS_QUERY_KEY, (previousUsers = []) => [
-                ...previousUsers,
-                createdUser,
-            ]);
-            setFormData(initialFormState);
+    } = useQuery(
+        {
+            queryKey: USERS_QUERY_KEY,
+            queryFn: fetchUsers,
         },
-    });
+        usersQueryClient,
+    );
+
+    const createUserMutation = useMutation(
+        {
+            mutationFn: createUser,
+            onSuccess: (createdUser) => {
+                usersQueryClient.setQueryData<User[]>(USERS_QUERY_KEY, (previousUsers = []) => [
+                    ...previousUsers,
+                    createdUser,
+                ]);
+                setFormData(initialFormState);
+            },
+        },
+        usersQueryClient,
+    );
 
     const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
         const { name, value } = event.target;
@@ -119,7 +125,7 @@ export default function UsersView() {
     }
 
     if (isError) {
-        return <p className="status-message">Error: {(error as Error).message}</p>;
+        return <p className="status-message">Error: {error?.message ?? "Something went wrong"}</p>;
     }
 
     return (
@@ -173,7 +179,9 @@ export default function UsersView() {
             </form>
 
             {createUserMutation.isError ? (
-                <p className="status-message">Error: {(createUserMutation.error as Error).message}</p>
+                <p className="status-message">
+                    Error: {createUserMutation.error?.message ?? "Could not create user"}
+                </p>
             ) : null}
 
             <div className="users-grid">
